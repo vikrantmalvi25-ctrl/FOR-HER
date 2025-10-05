@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Gourangvi 💖</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #ffd6e7;
+      font-family: "Poppins", sans-serif;
+      color: #ff2e63;
+      text-align: center;
+    }
+
+    .hidden { display: none; }
+
+    /* Password screen */
+    #password-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #ffb6c1;
+    }
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      text-align: center;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #ff4081;
+      border: none;
+      border-radius: 20px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      color: #ff4d79;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Petals */
+    .petal {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background-color: pink;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: fall 10s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    #content {
+      padding: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Screen -->
+  <div id="password-screen">
+    <h2>Enter Password to Continue 💌</h2>
+    <input type="password" id="password" placeholder="Enter password..." />
+    <button onclick="checkPassword()">Submit</button>
+    <p id="error" style="color:red;display:none;">Wrong password 💔</p>
+  </div>
+
+  <!-- Main Content -->
+  <div id="content" class="hidden">
+    <h1>Hiii! Madam Authentic 💕</h1>
+    <button onclick="startSite()">Hey..</button>
+
+    <div id="mainText" class="hidden">
+      <p>🌹 AUR KAISE HO AAP? 🌹</p>
+      <button onclick="showMessage()">BADIYA 😁</button>
+      <button onclick="showMessage()">BAS AAPKE KHAYALO ME 😍</button>
+    </div>
+
+    <div id="message" class="hidden">
+      <p>💖 Here is my dil ki baat...</p>
+      <p>
+        <!-- 🩷 Write your personal message here 🩷 -->
+      </p>
+      <p style="font-style: italic; margin-top: 20px;">
+        कहा से लाऊँ वो शब्द<br>
+        जो तुझे सुनाई दे 💫<br>
+        दुनिया देखे चाँद को<br>
+        मुझे तो तू दिखाई दे 🌙
+      </p>
+      <h3>HEART BEAT TEZ HUE APKI? 💓</h3>
+      <h4>STILL WAITING FOR YOUR ANSWER 😊</h4>
+      <p style="font-size: small; color: gray;">
+        Mujhe apke answers nhi pta rhnge kyoki ye website data base se connect nhi hai.<br>
+        Agar apko lage to aap humse sampark krke bta skti ho ☺️
+      </p>
+    </div>
+  </div>
+
+  <audio id="bg-music" src="https://www.w3schools.com/html/horse.mp3" autoplay loop></audio>
+
+  <script>
+    const correctPassword = "july21";
+
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      if (input === correctPassword) {
+        document.getElementById("password-screen").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+        document.getElementById("bg-music").play();
+      } else {
+        document.getElementById("error").style.display = "block";
+      }
+    }
+
+    function startSite() {
+      document.querySelector("#mainText").classList.remove("hidden");
+      createPetals();
+      createHearts();
+    }
+
+    function showMessage() {
+      document.querySelector("#mainText").classList.add("hidden");
+      document.querySelector("#message").classList.remove("hidden");
+    }
+
+    function createPetals() {
+      for (let i = 0; i < 20; i++) {
+        let petal = document.createElement("div");
+        petal.classList.add("petal");
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 10000);
+      }
+    }
+
+    function createHearts() {
+      setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>
